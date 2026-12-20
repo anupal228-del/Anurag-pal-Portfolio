@@ -532,9 +532,7 @@ footer a:hover{color:#fff}
   font-size:clamp(3.6rem,12.6vw,12.8rem);line-height:.92;letter-spacing:-.045em;
   white-space:nowrap;user-select:none;pointer-events:none;will-change:transform}
 .pf-back{color:#0a0a0a;z-index:1;
-  text-shadow:2px 2px 0 #cfcfcf,4px 4px 0 #c2c2c2,6px 6px 0 #b4b4b4,8px 8px 0 #a6a6a6,11px 11px 0 #989898,14px 14px 28px rgba(10,10,10,.22)}
-.pf-front{z-index:3;top:auto;bottom:1.5%;color:transparent;-webkit-text-stroke:2px #fff;
-  mix-blend-mode:difference;font-size:clamp(3rem,10.5vw,10.6rem)}
+  text-shadow:3px 3px 0 #d9d9d9,6px 6px 0 #c9c9c9,0 22px 36px rgba(10,10,10,.16)}
 .pf-year{position:absolute;z-index:1;right:1%;top:27%;font-family:var(--sans);font-weight:900;
   font-style:italic;font-size:clamp(2.4rem,6vw,5.6rem);letter-spacing:-.04em;color:transparent;
   -webkit-text-stroke:2px #0a0a0a;user-select:none;pointer-events:none;will-change:transform}
@@ -542,7 +540,7 @@ footer a:hover{color:#fff}
   font-family:var(--mono);font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:#555}
 .portrait-cutout{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);
   height:min(88%,760px);width:auto;max-width:92vw;object-fit:contain;object-position:bottom;
-  filter:drop-shadow(0 34px 34px rgba(10,10,10,.30));will-change:transform}
+  filter:drop-shadow(0 18px 22px rgba(10,10,10,.22));will-change:transform}
 .stage-tag{position:absolute;z-index:4;font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;
   text-transform:uppercase;background:#0a0a0a;color:#fff;padding:.7rem 1rem;will-change:transform}
 .tag-l{left:0;bottom:22%;rotate:-3deg}
@@ -559,10 +557,8 @@ footer a:hover{color:#fff}
 .hero-stage .cf2{top:64%;right:4%;bottom:auto}
 @media(max-width:860px){
   .hero-stage{min-height:520px}
-  .pf-back{font-size:clamp(3.1rem,15.5vw,7rem);top:6%}
-  .pf-front{top:auto;bottom:1.5%}
-  .pf-front{-webkit-text-stroke-width:1.4px}
-  .pf-year{top:21%;right:2%}
+  .pf-back{font-size:clamp(2.7rem,13.2vw,7rem);top:6%}
+      .pf-year{top:21%;right:2%}
   .pf-name{display:none}
   .portrait-cutout{height:min(103%,720px)}
   .scroll-hint{bottom:.9rem}
@@ -571,8 +567,7 @@ footer a:hover{color:#fff}
   .hero-stage .cf1{left:0;top:60%}
   .hero-stage .cf2{right:0;top:67%}
   .tag-l{bottom:19%}.tag-r{bottom:19%}
-  .pf-front{font-size:clamp(2.6rem,13vw,5.6rem)}
-}
+  }
 @media(max-width:480px){
   .hero-stage .chip-float{display:none}
   .hero-stage .sticker.orange{display:none}
@@ -596,7 +591,7 @@ footer a:hover{color:#fff}
 .c-paper,.c-navy,.c-brown,.c-teal,.c-plum{background:#ffffff!important;color:var(--ink)}
 .card{transition:box-shadow .35s}
 .card:hover{box-shadow:inset 0 0 0 3px #0a0a0a}
-.portrait-cutout{filter:drop-shadow(0 34px 34px rgba(10,10,10,.30))}
+.portrait-cutout{filter:drop-shadow(0 18px 22px rgba(10,10,10,.22))}
 /* creative marquee: alternating solid / outline words */
 .marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1.6px #fff}
 .marquee span:nth-child(even) i{-webkit-text-stroke:0;color:#8a8a8a}
@@ -1028,33 +1023,22 @@ section{isolation:isolate}
 
   /* ---------- scroll-driven 3D / parallax ---------- */
   if (hasGsap && window.ScrollTrigger && !reduced) {
-    // PINNED 3D hero: scrolling splits the PORTFOLIO layers around the portrait
+    // Gentle hero parallax (NO pin): each element exists once and drifts
+    // slightly at its own speed while the hero scrolls away normally.
     var heroTl = gsap.timeline({
-      scrollTrigger: { trigger: "#heroPin", start: "top top", end: "+=85%", scrub: 1, pin: true, anticipatePin: 1 }
+      scrollTrigger: { trigger: "#heroPin", start: "top top", end: "bottom top", scrub: .6 }
     });
     heroTl
-      .to("#pfBack",  { xPercent: -64, y: -46, scale: 1.07, letterSpacing: "-.01em", ease: "none" }, 0)
-      .to("#portraitCutout", { xPercent: -50, y: 64, scale: 1.09, ease: "none" }, 0)
-      .to("#pfYear", { x: 90, y: -120, rotate: 8, ease: "none" }, 0)
-      .to(".pf-name", { y: -90, ease: "none" }, 0)
-      .to(".hero-stage .sticker.lime", { x: -110, y: -150, rotate: -14, ease: "none" }, 0)
-      .to(".hero-stage .sticker.orange", { x: 110, y: -190, rotate: 12, ease: "none" }, 0)
-      .to(".cf1", { x: -80, y: 90, ease: "none" }, 0)
-      .to(".cf2", { x: 80, y: 130, ease: "none" }, 0)
-      .to(".tag-l", { x: -90, rotate: -9, ease: "none" }, 0)
-      .to(".tag-r", { x: 90, rotate: 9, ease: "none" }, 0)
-      .to(".scroll-hint", { opacity: 0, ease: "none" }, 0)
-      .to(".hero-top", { y: -34, opacity: .25, ease: "none" }, 0);
-    // mouse-depth parallax on the stage (desktop)
-    if (fine) {
-      var stage = document.getElementById("heroStage");
-      stage.addEventListener("pointermove", function(e){
-        var r = stage.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        gsap.to("#pfBack", { rotationY: px * 7, rotationX: -py * 5, transformPerspective: 1200, duration: .7, ease: "power2.out", overwrite: "auto" });
-        gsap.to("#portraitCutout", { rotationY: px * -5, duration: .7, ease: "power2.out", overwrite: "auto" });
-      });
-    }
+      .to("#pfBack",  { xPercent: -50, y: 70, ease: "none" }, 0)
+      .to("#portraitCutout", { xPercent: -50, y: 26, ease: "none" }, 0)
+      .to("#pfYear", { y: 46, ease: "none" }, 0)
+      .to(".hero-stage .sticker.lime", { y: -34, ease: "none" }, 0)
+      .to(".hero-stage .sticker.orange", { y: -52, ease: "none" }, 0)
+      .to(".cf1", { y: -22, ease: "none" }, 0)
+      .to(".cf2", { y: -30, ease: "none" }, 0)
+      .to(".tag-l", { y: -16, ease: "none" }, 0)
+      .to(".tag-r", { y: -16, ease: "none" }, 0)
+      .to(".scroll-hint", { opacity: 0, ease: "none" }, 0);
     // giant section numerals drift as each section scrolls through
     document.querySelectorAll(".sec-ghost").forEach(function(g){
       gsap.fromTo(g, { y: 90, x: 0 }, { y: -90, x: -70, ease: "none",
